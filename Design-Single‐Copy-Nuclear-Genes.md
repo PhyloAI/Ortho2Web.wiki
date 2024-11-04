@@ -38,7 +38,7 @@ python markerMiner.py \
 -overwrite
 ```
 - `-transcriptFilesDir`: Input directory containing transcript files.
-- `-singleCopyReference`: Single-copy reference genome, e.g., Arabidopsis thaliana (Athaliana).
+- `-singleCopyReference`: Single-copy reference genome.
 - `-cpus`: Number of CPU cores to use.
 - `-minTranscriptLen`: Minimum length of transcripts.
 - `-outputDirPath`: Output directory.
