@@ -18,3 +18,10 @@ nextflow run paragone.nf -c paragone.config -profile standard_singularity --gene
 - `--minimum_taxa`: Specifies the minimum number of taxa.
 - `-bg`: Runs the pipeline in the background.
 - `--outdir`: Specifies the output directory.
+
+**Advantages and limitations** of Hybpiper-nf and Paragone-nf:  
+HybPiper-nf and Paragone-nf offer significant advantages by automating numerous manual steps through the use of software containers. These containers streamline software installation and reduce the need for redundant scripts, as highlighted by **[Yang and Smith (2014)](https://bitbucket.org/yangya/phylogenomic_dataset_construction/src/master/)**. Despite these benefits, both workflows present limitations that should be carefully considered.
+
+**Hybpiper-nf**: A major limitation of HybPiper-nf is its inability to selectively re-run assemblies for specific samples when datasets are modified. This includes scenarios such as adding or removing samples, which limits its flexibility in adapting to changes. Furthermore, it lacks seamless integration of new sample statistics with existing results, which reduces its flexibility in accommodating dataset updates.
+
+**Paragone-nf**: For Paragone-nf, computational efficiency remains a significant challenge, particularly when dealing with large-scale data analyses. Increasing the number of processing cores does not necessarily improve the speed of phylogenetic tree construction due to the inherent limitations of parallelizing certain tasks in phylogenetic analysis. Instead, a more effective strategy is to submit separate jobs and run multiple smaller tasks concurrently to optimize overall runtime.
