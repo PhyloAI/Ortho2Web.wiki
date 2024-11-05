@@ -1,6 +1,6 @@
-In our investigation of phylogenetic relationships, we will employ **Phyparts** and **Quartet Sampling (QS)** to conduct a comprehensive conflict analysis among gene trees. PhyParts allows us to evaluate the concordance and discordance between gene trees and a reference species tree, providing insights into the evolutionary processes shaping the observed phylogenetic patterns. Meanwhile, QS offers a framework for quantifying the support for different evolutionary hypotheses by assessing the relationships among gene trees and the species tree. Together, these tools will enable us to discern the underlying conflicts in our data, enhancing our understanding of the complexities inherent in the evolutionary history of the taxa under study.
+In our investigation of phylogenetic relationships, we will employ **PhyParts** and **Quartet Sampling (QS)** to conduct a comprehensive conflict analysis among gene trees. PhyParts allows us to evaluate the concordance and discordance between gene trees and a reference species tree, providing insights into the evolutionary processes shaping the observed phylogenetic patterns. Meanwhile, QS offers a framework for quantifying the support for different evolutionary hypotheses by assessing the relationships among gene trees and the species tree. Together, these tools will enable us to discern the underlying conflicts in our data, enhancing our understanding of the complexities inherent in the evolutionary history of the taxa under study.
 
-## Phyparts
+## 7.1 PhyParts
 **Step 1: Installation and environment setup**
 ```
 conda install -c conda-forge maven
@@ -36,7 +36,7 @@ done
 # Use the [Newick Utilities](https://github.com/tjunier/newick_utils) command to re-root the tree with the specified outgroup
 # Root each gene tree using an outgroup and save the rooted version
 ```
-**Step 3: Phyparts**  
+**Step 3: PhyParts**  
 We will run PhyParts twice with different parameters (-a 0 and -a 1) in the conflict analysis of phylogenetic trees:
 
 - `Full concordance analysis` (-a 1): This mode focuses on assessing the full concordance of gene trees with the reference species tree. It filters results to include only nodes with bootstrap support greater than a specified threshold (e.g., 50%). This analysis highlights the relationships that are well-supported and potentially reliable, allowing researchers to identify which gene trees consistently agree with the species tree.
@@ -67,7 +67,7 @@ java -jar phyparts-0.0.1-SNAPSHOT-jar-with-dependencies.jar -a 0 -v -d directory
 # -m: Mapping tree file (species tree for comparison).
 # -o: Output file prefix for results.
 ```
-**Step 4: Combine results**
+**Step 4: Combining results**
 ```
 install.packages("phytools")
 library(phytools)
@@ -100,7 +100,7 @@ python phypartspiecharts_missing_uninformative.py RAxML.rooted.newick RESULT_a1 
 # Arguments: mapping_tree, phyparts output file prefix (combined file), number of gene trees.
 ```
 
-## Quartet Sampling
+## 7.2 Quartet Sampling
 
 **Step1: Installation**
 ```
