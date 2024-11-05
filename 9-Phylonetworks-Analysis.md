@@ -1,10 +1,10 @@
-[SNaQ (Species Network Analysis with Quartets)](https://github.com/JuliaPhylo/PhyloNetworks.jl/wiki/SNaQ) is a method used in phylogenetics to infer reticulate evolutionary relationships, which include not only tree-like divergence but also hybridization events among lineages. Unlike traditional phylogenetic trees, which assume a branching-only process, SNaQ generates phylogenetic networks by adding hybridization edges to tree structures, capturing non-treelike evolutionary signals.
+[Species Network Analysis with Quartets (SNaQ)](https://github.com/JuliaPhylo/PhyloNetworks.jl/wiki/SNaQ) is a method used in phylogenetics to infer reticulate evolutionary relationships, which include not only tree-like divergence but also hybridization events among lineages. Unlike traditional phylogenetic trees, which assume a branching-only process, SNaQ generates phylogenetic networks by adding hybridization edges to tree structures, capturing non-treelike evolutionary signals.
 
-**Step 1: Install Julia**
+**Step 1: Installation**
 ```
 conda install -c conda-forge julia
 ```
-**Step 2: Run Hybrid Network Analysis**
+**Step 2: Running hybrid network analysis**
 ```
 using PhyloNetworks
 using PhyloPlots
@@ -27,7 +27,7 @@ net3 = snaq!(net2, raxmlCF, hmax=3, filename="snaq/net3_raxml", seed=456, runs=5
 net4 = snaq!(net3, raxmlCF, hmax=4, filename="snaq/net4_raxml", seed=789, runs=50)
 ```
 
-**Step 3: Plotting Results**
+**Step 3: Plotting results**
 
 ```
 using PhyloNetworks 
@@ -44,6 +44,19 @@ rootatnode!(net2, "Outgroup")
 net3 = readSnaqNetwork("snaq/net3_raxml.out")
 rootatnode!(net3, "Outgroup")
 net4 = readSnaqNetwork("snaq/net4_raxml.out")
-rootatnode!(net3, "Outgroup")
+rootatnode!(net4, "Outgroup")
+
+scores = [net0.loglik, net1.loglik, net2.loglik, net3.loglik, net4.loglik]
+R"pdf"("score.pdf", width=9, height=9);
+R"plot"(x=0:4, y=scores, type="o", xlab="number of hybridizations h", ylab="network score");
+R"dev.off"();
+
+R"pdf"("plot.pdf", width=28, height=12)
+plot(net0, :R);
+plot(net1, :R, showGamma=true, style=:majortree);
+plot(net2, :R, showGamma=true, style=:majortree);
+plot(net3, :R, showGamma=true, style=:majortree);
+plot(net4, :R, showGamma=true, style=:majortree);
+R"dev.off()";
 ```
 
