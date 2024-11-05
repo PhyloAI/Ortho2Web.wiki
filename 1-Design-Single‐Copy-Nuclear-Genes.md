@@ -3,7 +3,7 @@
 The principal **advantages** of MarkerMiner include its efficiency in automating the identification of SCN genes and the reliability of using highly conserved SCN genes as phylogenetic markers. Furthermore, its user-friendly pipeline is accessible to researchers with a range of expertise in bioinformatics, making it suitable for both novice and experienced users. Despite these strengths, MarkerMiner has several **limitations**. The tool currently includes only 15 reference genomes for angiosperms, which may restrict its applicability for some taxa. The accuracy of results is highly dependent on the quality of the input data, and processing large datasets may require substantial computational resources. **To maximize the utility of MarkerMiner, users should ensure that input data are of high quality, secure adequate computational resources for large-scale analyses, and verify that their study species are represented within the SCN gene database**.
 
 
-## Install dependencies
+## 1.1 Dependencies Installation
 ```
 conda install bioconda::blast
 conda install bioconda::mafft
@@ -20,14 +20,14 @@ mafft  # Check if MAFFT is installed successfully
 blastn -version  # Check if BLAST is installed successfully
 ```
 
-## Install MarkerMiner
+## 1.2 MarkerMiner Installation
 ```
 wget -c https://bitbucket.org/srikarchamala/markerminer/src/HEAD/INSTALL.md?at=master  # Download the installation guide
 pip install -r requirements.txt  # Install MarkerMiner dependencies
 conda install conda-forge::pillow  # Install Pillow as a dependency for MarkerMiner
 ```
 
-## Run MarkerMiner
+## 1.3 Running MarkerMiner
 ```
 python markerMiner.py \
 -transcriptFilesDir input \
