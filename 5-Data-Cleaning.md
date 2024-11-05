@@ -11,7 +11,7 @@ done
 - `--maxiterate`: Maximum number of iterations for improved alignment
 - `--thread`: Number of threads to use for parallel processing
 
-**Step 2: Delete characters 'N' from sequences**  
+**Step 2: Deleting characters 'N' from sequences**  
 This step prepares a list of files (stored in genelist.txt) and then uses a Python script to replace characters 'N' (which denotes gaps or missing bases) in the sequences. Removing or replacing ambiguous nucleotides improves the quality of alignments and avoids misleading phylogenetic results.
 ```
 for i in *.fas; do 
@@ -39,7 +39,7 @@ done
 **[Spruceup](https://github.com/marekborowiec/spruceup)**: A phylogenetic analysis tool that identifies and prunes erroneous or poor-quality sequences from alignments. It helps clean datasets before further analysis, ensuring that only high-quality sequences are retained for accurate tree-building and downstream processes.  
 Concatenate multiple aligned sequences using AMAS to combine them into a single dataset for analysis. After concatenation, process the resulting alignments with Spruceup to clean the dataset by removing low-quality sequences. This allows multiple loci to be analyzed together. Finally, split the concatenated sequences based on partition information to prepare them for further locus-specific analysis.
 
-**Step 4-1: Concatenate sequences using AMAS**  
+**Step 4-1: Concatenating sequences using AMAS**  
 ```
 AMAS.py concat -i *.fasta -f fasta -d dna
 ```
@@ -47,12 +47,12 @@ AMAS.py concat -i *.fasta -f fasta -d dna
 - `-f`: Input file format
 - `-d`: Data type (DNA or amino acids)
 
-**Step 4-2: Run spruceup using the configuration file**  
+**Step 4-2: Running spruceup using the configuration file**  
 ```
 python -m spruceup my-configuration-file.conf
 ```
 
-**Step 4-3: Split concatenated sequences based on partition information**  
+**Step 4-3: Splitting concatenated sequences based on partition information**  
 ```
 AMAS.py split -f fasta -d dna -i 0.95_lognorms-cutoff-mo_trimmed.fasta -l partitions.txt -u fasta -j
 ```
@@ -73,7 +73,7 @@ done
 # Perform trimming again to ensure sequence quality
 ```
 
-**Step 6: Exclude short sequences**  
+**Step 6: Excluding short sequences**  
 exclude_short_sequences.py is used to remove sequences that are too short, which may not provide enough data for accurate analysis. Short sequences often introduce noise into phylogenetic analyses. By excluding them, this step ensures that only sequences of sufficient length are considered, improving the accuracy of the results.
 ```
 for i in *.fasta; do 
@@ -96,7 +96,7 @@ python exclude_short_sequences.py -g genelist.txt -len 150
 - `-g`: Genelist file containing the sequence filenames
 - `-len`: Minimum length threshold
 
-**Step 7: RAxML phylogenetic analysis**  
+**Step 7: Phylogenetic analysis using RAxML**  
 [RAxML](https://github.com/stamatak/standard-RAxML) infers Maximum Likelihood phylogenetic trees from the cleaned and aligned sequences. It assesses the relationships among species or genes by estimating the most likely tree given the data and model of sequence evolution. Building phylogenetic trees allows researchers to understand evolutionary relationships. RAxML’s rapid bootstrapping ensures that the inferred relationships are statistically robust and reliable.
 ```
 for x in *.fasta; do 
@@ -119,7 +119,7 @@ done
 - `-n`: Output file suffix
 - `-m`: Substitution model
 
-**Step 8: TreeShrink**  
+**Step 8: Removing long branches using TreeShrink**  
 [TreeShrink](https://github.com/uym2/TreeShrink) identifies and removes long branches in the phylogenetic trees, which are often indicative of errors or outliers. Long branches can distort tree topology and evolutionary interpretations. Removing them ensures that the final phylogenies accurately reflect the true relationships among the sequences, improving the overall reliability of the analysis. 
 
 ```
