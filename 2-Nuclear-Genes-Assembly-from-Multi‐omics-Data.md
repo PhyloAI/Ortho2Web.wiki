@@ -10,7 +10,7 @@ singularity pull library://chrisjackson-pellicle/collection/hybpiper-paragone:la
 #Clone the Hybpiper repository
 git clone https://github.com/chrisjackson-pellicle/hybpiper-nf.git
 ```
-## 2.2 Running Hybpiper with Nextflow
+## 2.2 Running HybPiper with Nextflow
 ```
 nextflow run hybpiper.nf -c hybpiper.config -entry assemble -profile standard_singularity --illumina_reads_directory directory/path/to/raw/data --targetfile_dna target_sequence.fasta --bwa --outdir directory/path/to/results --cov_cutoff 5 -with-trace pipeline_trace.txt
 ```
