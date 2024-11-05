@@ -1,5 +1,6 @@
-## Multi steps for genes assembly
-**Step1: hybpiper_assemble**
+Considering the limitations of the Nextflow pipeline, we proposed an alternative step-by-step workflow for phylogenomic analyses, especially for handling large datasets. This multi-script workflow still offers necessary flexibility and control, especially for large datasets. 
+## 4.1 Multi Steps for Genes Assembly
+**Step 1: hybpiper_assemble**
 ```
 for name in $(cat namelist.txt); 
 do 
@@ -12,29 +13,29 @@ done
 # --bwa: use BWA to search reads for hits to target
 ```
 
-**Step2: hybpiper_summary**
+**Step 2: hybpiper_summary**
 ```
 hybpiper stats -t_dna reference.fasta gene namelist.txt
 # -t_data: FASTA file containing DNA target sequences for each gene
 ```
 
-**Step3: hybpiper_heatmap**
+**Step 3: hybpiper_heatmap**
 ```
 hybpiper recovery_heatmap seq_lengths.tsv --heatmap_filetype pdf
 # seq_lengths.tsv: output from Step2
 # --heatmap_filetype: file type to save the output heatmap image
 ```
 
-**Step4: paralog_retriever**
+**Step 4: paralog_retriever**
 ```
 hybpiper paralog_retriever namelist.txt -t_dna reference.fasta --heatmap_filetype pdf
 # -t_data: FASTA file containing DNA target sequences for each gene
 # --heatmap_filetype: file type to save the output heatmap image
 ```
-## Multi-script workflow for orthology inference
-Considering the limitations of the Nextflow pipeline, we proposed an alternative step-by-step workflow for phylogenomic analyses, especially for handling large datasets. This multi-script workflow still offers necessary flexibility and control, especially for large datasets. Below is the detailed workflow using individual scripts (also referring to **[Yang and Smith (2014)](https://bitbucket.org/yangya/phylogenomic_dataset_construction/src/master/)** and **[Morales-Briones et al. (2022)](https://bitbucket.org/dfmoralesb/target_enrichment_orthology/src/master/)**):
+## 4.2 Multi-script Workflow for Orthology Inference
+Below is the detailed workflow using individual scripts (also referring to **[Yang and Smith (2014)](https://bitbucket.org/yangya/phylogenomic_dataset_construction/src/master/)** and **[Morales-Briones et al. (2022)](https://bitbucket.org/dfmoralesb/target_enrichment_orthology/src/master/)**).
 
-**Step 1: Rename sequences**  
+**Step 1: Renaming sequences**  
 
 This step modifies sequence headers to include paralog information and standardizes the sequence identifiers by adding unique tags when needed. This ensures paralogs are distinguishable and allows downstream tools to process the sequences accurately.
 
@@ -134,7 +135,7 @@ python paralog_scripts/write_ortholog_fasta_from_multiple_aln_RT.py 1_rename 8_r
 # Arguments: renamed directory (@), tree file directory, fasta file suffix, tree file suffix, output directory
 ```
 
-**Step 9-1: Filter 1-to-1 orthologs**  
+**Step 9-1: Filtering 1-to-1 orthologs**  
 To prune paralogs and retain monophyletic orthologs based on 1to1 strategy, ensuring that the trees accurately represent the evolutionary relationships of single-copy genes.
 ```
 python paralog_scripts/filter_1to1_orthologs.py 6_treeshrink tt 4 9_1to1
