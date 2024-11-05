@@ -4,7 +4,7 @@ The pipeline is compatible with various high-throughput computing environments, 
 
 Paragone-nf is especially valuable for investigating complex evolutionary histories, particularly in plants and other organisms characterized by extensive paralogous gene families.
 
-## Run Paragone with nextflow
+## Run Paragone with Nextflow
 ```
 # Clone the Paragone repository
 git clone https://github.com/chrisjackson-pellicle/paragone-nf.git
