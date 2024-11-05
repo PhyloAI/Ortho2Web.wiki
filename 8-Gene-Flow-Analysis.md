@@ -1,4 +1,4 @@
-## **Step 1: SNP Calling**  
+## 8.1 SNP Calling
 This pipeline provides a comprehensive approach to SNP calling and variant filtering in genomic data, utilizing tools such as Burrows-Wheeler Aligner (BWA), SAMtools, Picard, Genome Analysis Toolkit (GATK), and VCFtools. Each tool plays a crucial role, from initial reference sequence indexing to alignment, variant calling, and filtering. The objective of this pipeline is to detect reliable SNPs for downstream analysis, ensuring data quality and accuracy.
 
 **Dependencies**:
@@ -6,8 +6,9 @@ This pipeline provides a comprehensive approach to SNP calling and variant filte
 - [SAMtools](https://github.com/samtools/samtools): Manages alignment data in SAM/BAM format, enabling file conversion, sorting, and indexing.
 - [Picard](https://github.com/broadinstitute/picard): Primarily used here for creating sequence dictionaries and marking duplicate reads, a step that improves variant calling accuracy.
 - [GATK](https://github.com/broadinstitute/gatk): A toolkit for variant discovery and genotyping; in this pipeline, it was used for SNP calling, variant filtration, and genotype processing.
-VCFtools: A set of tools for filtering and working with VCF files, enabling further refinement of SNP data.
-**Step 1-1: Create Reference Sequence Index**
+VCFtools: A set of tools for filtering and working with VCF files, enabling further refinement of SNP data.  
+
+**Step 1: Creating reference sequence index**  
 ```
 conda install bioconda::bwa
 conda install bioconda::samtools=1.9
@@ -22,7 +23,7 @@ samtools faidx ASM2249599_genomic.fna
 java -Xmx8G -jar picard-2.18.23-0/picard.jar CreateSequenceDictionary R=reference_genomic.fna O=reference_genomic.dict
 # Create sequence dictionary for reference genome using Picard
 ```
-**Step 1-2: BWA-MEM Alignment**
+**Step 2: BWA-MEM alignment**  
 ```
 for name in $(cat sample_namelist.txt); do 
   bwa mem -t $SLURM_NTASKS -M -R "@RG\tID:${name}\tPL:UNKNOWN\tLB:library\tSM:${name}" reference_genomic.fna ${name}_1.fq.gz ${name}_2.fq.gz > ${name}.sam;
@@ -32,7 +33,7 @@ done
 # -M: Mark shorter split hits as secondary
 # -R: Read group header line, including ID (read group ID), PL (platform), LB (library), and SM (sample)
 ```
-**Step 1-3: Convert SAM to BAM**
+**Step 3: Converting SAM to BAM**  
 ```
 for name in $(cat namelist.txt); do 
   samtools view -@ $SLURM_NTASKS -bS ${name}.sam -o ${name}.bam;
@@ -42,7 +43,7 @@ done
 # -o: Output file name
 # Convert SAM files to BAM files for each sample
 ```
-**Step 1-4: Sort BAM Files**
+**Step 4: Sorting BAM files**
 ```
 for name in $(cat namelist.txt); do 
   samtools sort -@ $SLURM_NTASKS -m 3G -O bam -o ${name}.sorted.bam ${name}.bam;
@@ -52,7 +53,7 @@ done
 # -O: Output format (bam)
 # -o: Output sorted BAM file
 ```
-**Step 1-5: Mark Duplicates**
+**Step 5: Marking duplicates**
 ```
 for name in $(cat namelist.txt); do 
   java -Xmx8g -jar picard.jar MarkDuplicates I=${name}.sorted.bam O=${name}.sorted.markdup.bam M=${name}.markdup_metrics.cvs;
@@ -62,14 +63,14 @@ done
 # M: Metrics file for duplicate information
 # Mark duplicate reads in sorted BAM files using Picard
 ```
-**Step 1-6: Index BAM Files**
+**Step 6: Indexing BAM Files**
 ```
 for name in $(cat namelist.txt); do 
   samtools index ${name}.sorted.markdup.bam;
 done
 # Index the BAM files with marked duplicates for each sample
 ```
-**Step 1-7: Call Variants and Output GVCF**
+**Step 7: Calling variants and output GVCF**
 ```
 for name in $(cat namelist.txt); do 
   gatk HaplotypeCaller -R reference_genomic.fna -I ${name}.sorted.markdup.bam -O ${name}.gvcf.gz -ERC GVCF;
@@ -80,18 +81,18 @@ done
 # -O: Output GVCF file
 # -ERC: Mode to emit reference confidence (GVCF in this case)
 ```
-**Step 1-8: Combine GVCF Files**
+**Step 8: Combining GVCF files**
 ```
 ls *gvcf.gz > gvcf.list
 gatk CombineGVCFs -R reference_genomic.fna -V gvcf.list -O combine.gvcf.gz
 # Combine GVCF files from all samples into a single GVCF file
 ```
-**Step 1-9: Genotype GVCF**
+**Step 9: Genotyping GVCF**
 ```
 gatk GenotypeGVCFs -R reference_genomic.fna -V combine.gvcf.gz -O combine.vcf.gz
 # Extract genotypes from combined GVCF file
 ```
-**Step 1-10: Apply Variant Filtration**
+**Step 10: Applying variant filtration**
 ```
 gatk VariantFiltration \
     -R reference_genomic.fna \
@@ -106,7 +107,7 @@ gatk VariantFiltration \
     -O combine_filtered.vcf.gz
 # Apply filters to variants using GATK VariantFiltration
 ```
-**Step 1-11: Select SNP Variants**
+**Step 11: Selecting SNP variants**
 ```
 gatk SelectVariants \
     -R reference_genomic.fna \
@@ -116,19 +117,19 @@ gatk SelectVariants \
 # Select only SNP variants from the filtered VCF file
 ```
 
-**Step 1-12: Filter Variants Using VCFtools**
+**Step 12: Filtering variants using VCFtools**
 ```
 conda install bioconda::vcftools
 # Install VCFtools for further filtering
 
-# Option 1: General Filtering
+# Option 1: General filtering
 vcftools --gzvcf combine_filtered_selected.vcf.gz --max-missing 0.5 --mac 3 --minQ 30 --recode --recode-INFO-all --out g5mac3
 
-# Option 2: Minimum Depth Filtering
+# Option 2: Minimum depth filtering
 vcftools --vcf g5mac3.recode.vcf --minDP 3 --recode --recode-INFO-all --maf 0.05 --hwe 0.001 --out g5mac3dp3
 ```
 
-## **Step 2: Dsuite**  
+## 8.2 Dsuite
 [Dsuite](https://github.com/millanek/Dsuite) is a powerful tool for analyzing gene flow, especially suited for detecting introgression events between species or populations. It works by assessing shared genetic variation through the computation of D-statistics (also known as ABBA-BABA tests) and other related statistics. This makes it effective for pinpointing gene flow events across evolutionary lineages and studying hybridization.
 Key Features of Dsuite:
 - **D-statistics (ABBA-BABA test)**: This statistic compares derived allele patterns across different populations to detect imbalances in allele sharing, which indicates gene flow between certain lineages. Dsuite automates the computation of D-statistics across all possible trios in a phylogenetic tree, streamlining the analysis of large datasets.
@@ -141,21 +142,21 @@ Key Features of Dsuite:
 
 - **Ease of Visualization**: Dsuite produces outputs that can be easily visualized, enabling researchers to interpret introgression patterns across the tree. This visualization is useful for summarizing complex introgression patterns across species or population networks.
 
-**Step 2-1: Installtion**
+**Step 1: Installtion**
 
 ```
 git clone https://github.com/millanek/Dsuite.git
 cd Dsuite
 make
 ```
-**Step 2-2: Running**
+**Step 2: Running**
 ```
 Dsuite Dtrios combine.vcf.gz set.txt -o sample
 Dsuite Dtrios g5mac3.recode.vcf set.txt -o sample -t species.newick
 # set.txt: The left side contains species names, and the right side lists `Species1, Species2, ..., SpeciesN, Outgroup`
 # -t: Species tree file is optional.
 ```
-**Step 2-3: p-value adjustment**
+**Step 3: P-value adjustment**
 ```
 install.packages('p.adjust')
 install.packages("xlsx")
@@ -166,7 +167,7 @@ test <- p.adjust(BBAA_P$p.value, method="BH")
 write.xlsx(test, file="BBAA_P.xlsx")
 # Paste the resulting adjusted p-values back into the `sample_BBAA.txt` file.
 ```
-**Step 2-4: Plotting**
+**Step 4: Plotting**
 ```
 cut -f 2 set.txt | uniq | head -n 5 > plot_order.txt
 # Sorting
@@ -179,7 +180,7 @@ unzip master.zip
 ruby plot_d.rb BBAA_P.txt plot_order.txt 0.7 ade_BBAA_D_p.svg
 ruby plot_f4ratio.rb BBAA_P.txt plot_order.txt 0.2 ade_BBAA_f4ratio_p.svg
 ```
-**Step 2-5: f-branch plotting**
+**Step 5: f-branch plotting**
 ```
 cd Dsuite/utils
 python3 setup.py install --user --prefix=
