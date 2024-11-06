@@ -76,7 +76,7 @@ python paralog_scripts/pxclsq_wrapper.py 2_mafft 0.1 dna
 
 **Step 4: Gene tree reconstruction**  
 To infer phylogenetic trees for each gene dataset, representing evolutionary relationships among taxa.  
-To reduce runtime when constructing phylogenetic trees for multiple genes, we implemented parallelization strategies by splitting the genes into smaller batches and running multiple **[RAxML](https://github.com/stamatak/standard-RAxML)**processes in parallel. This approach maximizes CPU utilization, especially when using a high-performance computing (HPC) cluster. We recommend using 4-8 threads per run to allow more parallel tasks to be submitted efficiently.
+To reduce runtime when constructing phylogenetic trees for multiple genes, we implemented parallelization strategies by splitting the genes into smaller batches and running multiple **[RAxML](https://github.com/stamatak/standard-RAxML)** processes in parallel. This approach maximizes CPU utilization, especially when using a high-performance computing (HPC) cluster. We recommend using 4-8 threads per run to allow more parallel tasks to be submitted efficiently.
 
 ```
 python paralog_scripts/raxml_bs_wrapper.py 3_aln-cln 4 dna
