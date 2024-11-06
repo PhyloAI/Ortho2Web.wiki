@@ -1,6 +1,14 @@
-Phylogenetic networks, rather than simple bifurcating trees, more accurately depict the intricate evolutionary dynamics of organisms. Darwin’s Tree of Life (ToL) model has been increasingly challenged by the Web of Life (WoL) model due to the growing recognition of extensive reticulation events. However, most existing workflows examine evolutionary mechanisms such as hybridization and allopolyploidization separately, leaving integrated analyses of these processes underexplored.  
-
-
-To address this gap, we developed **Ortho2Web**, a new workflow incorporating orthologs into a web-like phylogenetic framework to analyze the combined effects of hybridization and polyploidization. Ortho2Web employs multiple strategies to reduce the impact of non-biological factors, including integrating multi-source genomic data to minimize sampling gaps, generating distinct datasets to quantify phylogenetic signals, and using tree-based orthology inference methods to mitigate the effects of paralogs. 
-In addition, the workflow combines various complementary methods to clarify the roles of incomplete lineage sorting, hybridization/gene flow, and polyploidization in species diversification.
-
+### Welcome to the **Ortho2Web** wiki! 
+These documents will cover more in depth installation instructions and tutorials to use Ortho2Web.
+   
+### **Overview**
+* [1 Design Single‐Copy Nuclear Genes](https://github.com/PhyloAI/test/wiki/1-Design-Single%E2%80%90Copy-Nuclear-Genes)
+* [2 Nuclear Genes Assembly from Multi‐omics Data](https://github.com/PhyloAI/test/wiki/2-Nuclear-Genes-Assembly-from-Multi%E2%80%90omics-Data)
+* [3 Orthology Inference](https://github.com/PhyloAI/test/wiki/3-Orthology-Inference)
+* [4 Multi‐script Workflow for Genes Assembly and Orthology Inference](https://github.com/PhyloAI/test/wiki/4-Multi%E2%80%90script-Workflow-for-Genes-Assembly-and-Orthology-Inference)
+* [5 Data Cleaning](https://github.com/PhyloAI/test/wiki/5-Data-Cleaning)
+* [6 Phylogenetic Tree Reconstruction](https://github.com/PhyloAI/test/wiki/6-Phylogenetic-Tree-Reconstruction)
+* [7 Conflict Analysis](https://github.com/PhyloAI/test/wiki/7-Conflict-Analysis)
+* [8 Gene Flow Analysis](https://github.com/PhyloAI/test/wiki/8-Gene-Flow-Analysis)
+* [9 Phylonetworks Analysis](https://github.com/PhyloAI/test/wiki/9-Phylonetworks-Analysis)
+* [10 Polyploidy Analysis](https://github.com/PhyloAI/test/wiki/10-Polyploidy-Analysis)
