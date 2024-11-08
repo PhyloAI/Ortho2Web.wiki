@@ -1,3 +1,4 @@
+## 9.1 SNaQ
 [Species Network Analysis with Quartets (SNaQ)](https://github.com/JuliaPhylo/PhyloNetworks.jl/wiki/SNaQ) is a method used in phylogenetics to infer reticulate evolutionary relationships, which include not only tree-like divergence but also hybridization events among lineages. Unlike traditional phylogenetic trees, which assume a branching-only process, SNaQ generates phylogenetic networks by adding hybridization edges to tree structures, capturing non-treelike evolutionary signals.
 
 **Step 1: Installation**
@@ -58,5 +59,30 @@ plot(net2, :R, showGamma=true, style=:majortree);
 plot(net3, :R, showGamma=true, style=:majortree);
 plot(net4, :R, showGamma=true, style=:majortree);
 R"dev.off()";
+```
+## 9.2 PhyloNet  
+[PhyloNet]( https://wiki.rice.edu/confluence/display/PHYLONET) is an open-source software tool designed for evolutionary biology, particularly focused on analyzing reticulate evolutionary events like genome hybridization and gene flow. It is widely used in phylogenomic analyses to study complex evolutionary histories, hybridization events, and interspecies gene transfer.  
+**Step 1: Installation**  
+```
+wget -c https://phylogenomics.rice.edu/media/PhyloNet.jar
+```
+**Step 2: Preparing**  
+Below is the script for running PhyloNet.
+```
+#NEXUS
+BEGIN TREES;
+Tree gt1 = ((C,((B,D),A)),E);
+Tree gt2 = (B,(D,(C,(A,E))));
+......
+Tree gt200 = (D,((B,E),(C,A)));
+END;
+
+BEGIN PHYLONET;
+MCMC_GT (all) -cl 1100000 -bl 100000 -sf 1000 -sd 12345678 -mr 3 -pl 5 -tp (1.0, 2.0, 3.0) -pseudo; 
+END;
+```
+**Step 3: Running**  
+```
+java -jar PhyloNet.jar PhyloNet.nex > mcmc.txt
 ```
 
