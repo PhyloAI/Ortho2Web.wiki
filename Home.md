@@ -21,3 +21,5 @@ These documents will cover more in depth installation instructions and tutorials
 * [9 Phylonetworks Analysis](https://github.com/PhyloAI/test/wiki/9-Phylonetworks-Analysis)
 
 * [10 Polyploidy Analysis](https://github.com/PhyloAI/test/wiki/10-Polyploidy-Analysis)
+
+* [11 Historical Biogeography Analysis](https://github.com/PhyloAI/Ortho2Web/wiki/11-Historical-Biogeography-Analysis)
