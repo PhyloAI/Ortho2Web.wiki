@@ -1,3 +1,4 @@
+## 5.1 Multi-steps
 **Step 1: Sequence alignment using MAFFT**  
 [MAFFT](https://mafft.cbrc.jp/alignment/software/): A widely used tool for multiple sequence alignment of nucleotides or proteins. It employs fast and accurate algorithms to align homologous sequences, crucial for comparative analyses and phylogenetic studies. The local pairwise alignment and iterative refinement in MAFFT improve alignment quality by considering sequence similarities and potential evolutionary events, such as insertions and deletions (indels).  
 Align sequences using MAFFT with --localpair (local pairwise alignment) and --maxiterate 1000 for high accuracy. This ensures that homologous sequences are correctly aligned, which is critical for downstream analysis like phylogeny reconstruction or variant identification.
@@ -174,3 +175,10 @@ cp $(find ./mo_out/ -type f -name "*.fasta") ./sequence
 cp $(find ./mo_out/ -type f -name "*.tre") ./trees
 # Copy all processed sequence and tree files from subdirectories to target directories
 ```
+## 5.2 Pipeline
+We developed a pipeline to streamline data cleaning for phylogenetic analysis by automating a previously manual, multi-step process. This pipeline integrates all essential steps into a single script, significantly enhancing efficiency and usability. It simplifies complex workflows, ensuring consistency and reproducibility while reducing the time and effort required for data preparation. 
+```
+python data_cleaning.py input_dir
+# input_dir should be replaced with the path to your input directory containing the .fa files to be processed.
+```
+**NOTE:** When using the pipeline, you need to update the paths of the 'n_replacing_v2.py' and 'exclude_short_sequences.py' scripts to the location where you have stored them after downloading. Additionally, ensure that Spruceup is installed in a conda environment named spruceup, and all other required software should be installed in the same Conda environment.
